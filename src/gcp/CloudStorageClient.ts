@@ -9,10 +9,11 @@ export class CloudStorageClient {
      * Creates a new instance.
      *
      * @param authenticationHelper The authentication helper providing the credentials
+     * @param projectId The GCP project, which @google-cloud/storage v9 needs for every request
      */
-    constructor(authenticationHelper: CloudAuthenticationHelper) {
+    constructor(authenticationHelper: CloudAuthenticationHelper, projectId: string) {
         core.debug("Initializing CloudStorageClient");
-        this.client = new Storage({ authClient: authenticationHelper.createAuthClient() });
+        this.client = new Storage({ authClient: authenticationHelper.createAuthClient(), projectId });
     }
 
     /**

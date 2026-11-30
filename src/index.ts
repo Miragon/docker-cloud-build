@@ -22,7 +22,7 @@ async function run(): Promise<void> {
 
     const authenticationHelper = new CloudAuthenticationHelper(input.gcp.serviceAccountKey);
     const buildClient = new CloudBuildClient(authenticationHelper);
-    const storageClient = new CloudStorageClient(authenticationHelper);
+    const storageClient = new CloudStorageClient(authenticationHelper, input.gcp.projectId);
 
     // 3. Create Cloud Build input file
 

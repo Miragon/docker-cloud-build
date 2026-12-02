@@ -140,7 +140,8 @@ There are many ways in which you can contribute to this repository, and not all 
 To create a new release, use the task `yarn dist`. It runs ESLint, clears the cache, and creates a distributable build
 including all required dependencies using @vercel/ncc. Commit `dist/` with your change: the workflow `check` runs
 `yarn dist` for every pull request and fails if `dist/` differs from the build. On Renovate branches, the workflow
-`dist` rebuilds and commits `dist/`.
+`dist` rebuilds and commits `dist/`. The workflow `e2e` runs the action of a pull request against Google Cloud with the
+organization secrets `GCP_SA_KEY` and `GCP_PROJECT_ID`. Pull requests from forks get no secrets and skip it.
 
 ## License
 

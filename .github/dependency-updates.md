@@ -1,5 +1,5 @@
 ---
-release: github-release
+release: release-please
 ---
 # Dependency updates
 
@@ -16,5 +16,6 @@ Rules for merging Renovate pull requests in this repo, by hand or with an agent 
   the run after `chore: rebuild dist` tests the update.
 - Merge when `check` and `e2e` are green.
 - A merged update reaches users only with a new release: the workflows that use the action pin a tag such as
-  `v2.1.1`. After merged updates, release the next patch version (`v2.1.1` to `v2.1.2`) with generated notes. The
-  header lets the Kehrwoche create that release.
+  `v2.1.1`. Renovate writes npm updates as `fix(deps)`, so release-please opens a release pull request with the next
+  patch version. Merge it when `check` and `e2e` are green: that creates the tag and the GitHub release. The header
+  lets the Kehrwoche merge it.

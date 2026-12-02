@@ -15,7 +15,7 @@ Just include the action in your workflow like this:
 <!-- x-release-please-start-version -->
 ```yaml
 - name: Build Docker Image
-  uses: Miragon/docker-cloud-build@v2.1.7
+  uses: Miragon/docker-cloud-build@v2.1.8
   with:
     gcp-project-id: my-project-id
     gcp-service-account-key: ${{ secrets.GCP_SA_KEY }}
@@ -106,7 +106,7 @@ jobs:
         run: # Build your application here, e.g.: ./gradlew build
 
       - name: Build Docker Image
-        uses: Miragon/docker-cloud-build@v2.1.7
+        uses: Miragon/docker-cloud-build@v2.1.8
         with:
           gcp-project-id: my-project-id
           gcp-service-account-key: my-service-account-key

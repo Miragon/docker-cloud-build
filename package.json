@@ -28,7 +28,7 @@
     "@google-cloud/storage": "^9.0.0",
     "fs-extra": "^11.3.0",
     "google-auth-library": "^11.3.2",
-    "tar": "^7.4.3"
+    "tar": "^8.0.0"
   },
   "devDependencies": {
     "@eslint/compat": "^2.0.0",

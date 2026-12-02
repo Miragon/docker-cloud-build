@@ -1,0 +1,79 @@
+# Runs the action of a pull request against Google Cloud. check only lints and bundles, so it misses errors that show
+# at run time, such as the failed delete of the build input in #49. Same setup as the repos that use the action: GCR
+# mode on eu.gcr.io with the organization secrets GCP_SA_KEY and GCP_PROJECT_ID.
+# - The first build pushes a small image. Its files come from the kinds of patterns in image-sources (.github/e2e/).
+# - The second build must fail. The action detects a failed build only from the operation of the Cloud Build client;
+#   if an update changes it, the action reports a failed build as successful. Its error annotation in a green run is
+#   expected.
+# Only pull_request, never pull_request_target: pull requests from forks get no secrets, and the job skips them.
+# Actions are pinned by commit; Renovate updates them.
+name: e2e
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# No cancel-in-progress: a cancelled run leaves its build input in the bucket and its build running
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  e2e:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and push an image
+        id: build
+        uses: ./
+        with:
+          gcp-project-id: ${{ secrets.GCP_PROJECT_ID }}
+          gcp-service-account-key: ${{ secrets.GCP_SA_KEY }}
+          gcp-registry-use-gcr: true
+          gcp-registry-host: eu.gcr.io
+          image-name: docker-cloud-build-e2e
+          # A file, a wildcard after ", " as some repos write it, a globstar (flattened into the context), a folder
+          image-sources: .github/e2e/Dockerfile, .github/e2e/*.txt,.github/e2e/nested/**/*.txt,.github/e2e/dir
+          image-tag-latest: true
+          image-tag-additional-tags: e2e
+
+      - name: Outputs of the build
+        env:
+          PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+          IMAGE: ${{ steps.build.outputs.full-image-name }}
+          TAGS: ${{ steps.build.outputs.image-tags }}
+        run: |
+          if [ "$IMAGE" != "eu.gcr.io/$PROJECT_ID/docker-cloud-build-e2e" ]; then
+            echo "::error::full-image-name is '$IMAGE'"
+            exit 1
+          fi
+          # The first tag depends on the ref
+          case "$TAGS" in
+            ?*,latest,e2e) ;;
+            *) echo "::error::image-tags is '$TAGS'"; exit 1 ;;
+          esac
+
+      - name: Build that must fail
+        id: failing
+        continue-on-error: true
+        uses: ./
+        with:
+          gcp-project-id: ${{ secrets.GCP_PROJECT_ID }}
+          gcp-service-account-key: ${{ secrets.GCP_SA_KEY }}
+          gcp-registry-use-gcr: true
+          gcp-registry-host: eu.gcr.io
+          image-name: docker-cloud-build-e2e-failing
+          image-sources: .github/e2e/failing/Dockerfile
+
+      - name: The failed build failed the action
+        if: steps.failing.outcome != 'failure'
+        run: |
+          echo "::error::The action reported success for a build that failed"
+          exit 1

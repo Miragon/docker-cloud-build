@@ -1,0 +1,1 @@
+In the folder .github/e2e/dir

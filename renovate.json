@@ -4,7 +4,8 @@
     "Copy of the org preset renovate/default.json in Miragon/github-governance. This repo is public, and the Mend Renovate App does not load presets from private repos for public ones.",
     "Keep it in line with the org preset.",
     "Only here: gitIgnoredAuthors, so the dist/ commit of .github/workflows/dist.yml does not stop Renovate from rebasing. The rebase drops it, and the push runs dist.yml again.",
-    "Only here: no major updates of node in the workflows, it follows runs.using in action.yml."
+    "Only here: no major updates of node in the workflows, it follows runs.using in action.yml.",
+    "Only here: npm updates as fix(deps) in a group of their own, so release-please releases them (.github/workflows/release.yml)."
   ],
   "extends": [
     "config:recommended",
@@ -97,6 +98,25 @@
         "docker"
       ],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "release-please releases only feat and fix commits, and every npm update reaches users with dist/. The updates of other managers (GitHub Actions, runners) stay chore.",
+      "matchManagers": [
+        "npm"
+      ],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "In group:allNonMajor, npm updates would share a branch with the other managers, and the commit type of that branch could be chore. groupSlug too, as group:allNonMajor sets it for all packages.",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "npm dependencies",
+      "groupSlug": "npm"
     }
   ]
 }

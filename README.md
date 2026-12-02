@@ -12,6 +12,7 @@ Build and Google Artifact Registry. It also has some more features:
 
 Just include the action in your workflow like this:
 
+<!-- x-release-please-start-version -->
 ```yaml
 - name: Build Docker Image
   uses: Miragon/docker-cloud-build@v2.1.7
@@ -22,6 +23,7 @@ Just include the action in your workflow like this:
     image-name: my-image-name
     image-sources: build/libs/*.jar,Dockerfile,some-other-file
 ```
+<!-- x-release-please-end -->
 
 ## Configuration
 
@@ -78,6 +80,7 @@ these options.
 This is an example for a GitHub Action workflow that uses this action and specifies all possible options (that are not
 exclusive to each other). You need to adapt it to your own requirements first.
 
+<!-- x-release-please-start-version -->
 ```yaml
 name: Build Docker Image
 
@@ -117,6 +120,7 @@ jobs:
           image-tag-branch-latest: true                           # Optional
           image-tag-additional-tags: tag1,tag2,tag3               # Optional
 ```
+<!-- x-release-please-end -->
 
 ## Contributing
 
@@ -137,11 +141,14 @@ There are many ways in which you can contribute to this repository, and not all 
 
 ## Development Notice
 
-To create a new release, use the task `yarn dist`. It runs ESLint, clears the cache, and creates a distributable build
+Build the action with the task `yarn dist`. It runs ESLint, clears the cache, and creates a distributable build
 including all required dependencies using @vercel/ncc. Commit `dist/` with your change: the workflow `check` runs
 `yarn dist` for every pull request and fails if `dist/` differs from the build. On Renovate branches, the workflow
 `dist` rebuilds and commits `dist/`. The workflow `e2e` runs the action of a pull request against Google Cloud with the
 organization secrets `GCP_SA_KEY` and `GCP_PROJECT_ID`. Pull requests from forks get no secrets and skip it.
+
+Releases come from release-please: it keeps a release pull request with the next version, `CHANGELOG.md` and the
+version in `package.json` and in the examples of this README. Merging it creates the tag and the GitHub release.
 
 ## License
 

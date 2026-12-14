@@ -5,7 +5,9 @@
     "Keep it in line with the org preset.",
     "Only here: gitIgnoredAuthors, so the dist/ commit of .github/workflows/dist.yml does not stop Renovate from rebasing. The rebase drops it, and the push runs dist.yml again.",
     "Only here: no major updates of node in the workflows, it follows runs.using in action.yml.",
-    "Only here: npm updates as fix(deps) in a group of their own, so release-please releases them (.github/workflows/release.yml)."
+    "Only here: npm updates as fix(deps) in a group of their own, so release-please releases them (.github/workflows/release.yml).",
+    "Only here: lockFileMaintenance, as fix(deps) like the other npm updates. Dependabot cannot lift transitive versions that a range of another package holds back, such as node-gyp@npm:latest of @vercel/ncc, which stayed at 11.0.0 with tar 7 and ip-address 9 (security_update_not_possible).",
+    "Only here: minimumReleaseAgePackageManagerSync, so Renovate runs Yarn with YARN_NPM_MINIMAL_AGE_GATE of minimumReleaseAge. Lock file maintenance then locks no version younger than 3 days, and Renovate does not hold it back for lack of release timestamps. The other npm updates lock no new transitive version younger than 3 days either."
   ],
   "extends": [
     "config:recommended",
@@ -17,9 +19,13 @@
     "* 0-5 * * 1"
   ],
   "minimumReleaseAge": "3 days",
+  "minimumReleaseAgePackageManagerSync": true,
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
   "osvVulnerabilityAlerts": true,
+  "lockFileMaintenance": {
+    "enabled": true
+  },
   "gitIgnoredAuthors": [
     "41898282+github-actions[bot]@users.noreply.github.com"
   ],

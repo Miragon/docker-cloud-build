@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.12](https://github.com/Miragon/docker-cloud-build/compare/v2.1.11...v2.1.12) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** refresh node-gyp and glob in yarn.lock, enable lock file maintenance ([#67](https://github.com/Miragon/docker-cloud-build/issues/67)) ([c7cbff2](https://github.com/Miragon/docker-cloud-build/commit/c7cbff2972b526909ae1dcfc408bd2152d91bcf2))
+
 ## [2.1.11](https://github.com/Miragon/docker-cloud-build/compare/v2.1.10...v2.1.11) (2026-12-14)
 
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.1.11](https://github.com/Miragon/docker-cloud-build/compare/v2.1.10...v2.1.11) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps:** bump brace-expansion from 1.1.11 to 1.1.22 ([#62](https://github.com/Miragon/docker-cloud-build/issues/62)) ([49feb6a](https://github.com/Miragon/docker-cloud-build/commit/49feb6ab8460ef1ba873f28e4fe8698f9b014b1a))
+* **deps:** bump fast-xml-parser from 5.11.2 to 5.12.1 ([#60](https://github.com/Miragon/docker-cloud-build/issues/60)) ([757a211](https://github.com/Miragon/docker-cloud-build/commit/757a211620483b8b744d04c71147307393ea4c7b))
+* **deps:** bump jws from 4.0.0 to 4.0.1 ([#61](https://github.com/Miragon/docker-cloud-build/issues/61)) ([96f372c](https://github.com/Miragon/docker-cloud-build/commit/96f372ccaba41f645fcb674bf7416e011f35c40d))
+
 ## [2.1.10](https://github.com/Miragon/docker-cloud-build/compare/v2.1.9...v2.1.10) (2026-12-14)
 
 

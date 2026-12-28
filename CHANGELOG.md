@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.15](https://github.com/Miragon/docker-cloud-build/compare/v2.1.14...v2.1.15) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** lock file maintenance ([#75](https://github.com/Miragon/docker-cloud-build/issues/75)) ([543cbff](https://github.com/Miragon/docker-cloud-build/commit/543cbff848ee25365bc9eb413644b0248d05752b))
+
 ## [2.1.14](https://github.com/Miragon/docker-cloud-build/compare/v2.1.13...v2.1.14) (2026-12-28)
 
 

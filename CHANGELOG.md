@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.14](https://github.com/Miragon/docker-cloud-build/compare/v2.1.13...v2.1.14) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update npm dependencies ([#73](https://github.com/Miragon/docker-cloud-build/issues/73)) ([fa2bc5c](https://github.com/Miragon/docker-cloud-build/commit/fa2bc5cdb33b178e3a6133b24764b72fc3603181))
+
 ## [2.1.13](https://github.com/Miragon/docker-cloud-build/compare/v2.1.12...v2.1.13) (2026-12-21)
 
 

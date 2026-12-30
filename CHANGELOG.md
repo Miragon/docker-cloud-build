@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.16](https://github.com/Miragon/docker-cloud-build/compare/v2.1.15...v2.1.16) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tar to v8.2.2 [security] ([#79](https://github.com/Miragon/docker-cloud-build/issues/79)) ([8e1a605](https://github.com/Miragon/docker-cloud-build/commit/8e1a605d02b8d75083c6b34e45e0cf2f996a5418))
+
 ## [2.1.15](https://github.com/Miragon/docker-cloud-build/compare/v2.1.14...v2.1.15) (2026-12-28)
 
 
